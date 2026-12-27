@@ -838,7 +838,7 @@ main p,section p{text-wrap:pretty}
       <p>Keep scrolling to lay it.</p>
     </div>
     <div class="build-stage">
-      <picture><source media="(max-width:860px)" srcset="media/build/p38.webp"><img src="media/build/d51.webp" width="1440" height="810" loading="lazy" alt="A finished golden resin driveway with charcoal block borders at a stone bungalow"></picture>
+      <picture><source media="(max-width:860px)" srcset="media/build/p38.webp"><img src="media/build/d51.webp" width="1920" height="1080" loading="lazy" alt="A finished golden resin driveway with charcoal block borders at a stone bungalow"></picture>
       <canvas aria-hidden="true"></canvas>
     </div>
     <ol class="build-steps">
@@ -1681,13 +1681,14 @@ main p,section p{text-wrap:pretty}
   var set, pos = 0, raf = 0, near = false, last = "";
   function make(){
     var phone = mq.matches, n = phone ? 39 : 52;
-    set = {pre: phone ? "p" : "d", n: n, w: phone ? 880 : 1440, h: phone ? 794 : 810, im: [], ok: [], started: false};
+    set = {pre: phone ? "p" : "d", n: n, w: phone ? 1080 : 1920, h: phone ? 974 : 1080, im: [], ok: [], started: false};
     cv.width = set.w; cv.height = set.h; last = "";
   }
   function load(){
     if (set.started) return;
     set.started = true;
-    var s = set, order = [], seen = {}, live = 0;
+    var s = set, order = [s.n - 1], seen = {}, live = 0;
+    seen[s.n - 1] = 1;
     [8, 4, 2, 1].forEach(function(g){ for (var i = 0; i < s.n; i += g) if (!seen[i]){ seen[i] = 1; order.push(i); } });
     function next(){
       while (live < 6 && order.length) (function(i){
@@ -1706,12 +1707,13 @@ main p,section p{text-wrap:pretty}
   function draw(){
     var f = Math.max(0, Math.min(1, (pos - .04) / .89)) * (set.n - 1), a = Math.floor(f), b = a + 1, t = f - a;
     while (a > 0 && !set.ok[a]) a--;
-    if (!set.ok[a]) return;
+    if (!set.ok[a] || !set.ok[set.n - 1]) return;
     if (a !== Math.floor(f) || !set.ok[b]) t = 0;
     var key = a + ":" + t.toFixed(2);
     if (key !== last){
       last = key;
-      cx.globalAlpha = 1; cx.drawImage(set.im[a], 0, 0, set.w, set.h);
+      cx.globalAlpha = 1; cx.drawImage(set.im[set.n - 1], 0, 0, set.w, set.h);
+      if (a < set.n - 1) cx.drawImage(set.im[a], 0, 0, set.w, set.h);
       if (t > .01){ cx.globalAlpha = t; cx.drawImage(set.im[b], 0, 0, set.w, set.h); }
       sec.classList.add("drawn");
     }
